@@ -1,0 +1,20 @@
+node_modules/
+.env
+dist/
+build/
+
+# dependencies
+node_modules/
+
+# build files
+dist/
+
+# environment variables
+.env
+
+# logs
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
