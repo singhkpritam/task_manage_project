@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: backend
+
+  template:
+    metadata:
+      labels:
+        app: backend
+
+    spec:
+      containers:
+        - name: backend
+          image: backend-image
+          imagePullPolicy: Never
+
+          ports:
+            - containerPort: 5000
+
+          env:
+            - name: MONGO_URI
+              value: "mongodb://pritamsingh6203_db_user:pritamsingh6203_db_user@ac-bqlnmnz-shard-00-00.coynnaq.mongodb.net:27017,ac-bqlnmnz-shard-00-01.coynnaq.mongodb.net:27017,ac-bqlnmnz-shard-00-02.coynnaq.mongodb.net:27017/?ssl=true&replicaSet=atlas-mkg1rk-shard-0&authSource=admin&appName=Cluster0"
